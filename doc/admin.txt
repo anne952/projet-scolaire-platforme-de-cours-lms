@@ -1,0 +1,174 @@
+dashboard admin : utiliser une Library d'icon pour les icon
+
+
+
+
+# 👤 1. Rôle de l’admin
+
+L’admin est celui qui :
+
+* crée et organise les contenus
+* contrôle les utilisateurs
+* suit les performances
+
+👉 C’est le **gestionnaire de la plateforme**
+
+---
+
+# ⚙️ 2. Actions que l’admin peut effectuer
+
+## 📚 Gestion des cours
+
+* Créer un cours
+* Modifier un cours
+* Supprimer un cours
+* Ajouter une description et un titre
+* Associer un ou plusieurs contenus
+
+---
+
+## 📄 Gestion des contenus (leçons)
+
+* Importer des fichiers (PDF, Word, vidéo)
+* Modifier ou remplacer un fichier
+* Organiser l’ordre des leçons
+* Supprimer un contenu
+
+---
+
+## 📝 Gestion des quiz
+
+* Créer un quiz lié à un cours
+* Ajouter des questions
+* Ajouter des réponses (QCM, vrai/faux)
+* Définir les bonnes réponses
+* Modifier ou supprimer un quiz
+
+---
+
+## 👥 Gestion des utilisateurs
+
+* Voir la liste des utilisateurs
+* Ajouter un utilisateur
+* Supprimer un utilisateur
+
+
+---
+
+## 📊 Suivi des performances
+
+* Voir la progression des étudiants
+* Voir les scores aux quiz
+* Identifier :
+
+  * qui a terminé un cours
+  * qui est en difficulté
+
+---
+
+## 🔒 Gestion générale
+
+* Contrôler l’accès aux contenus
+* Gérer les droits
+* Maintenir la plateforme
+
+---
+
+# 🖥️ 3. Description de l’interface admin
+
+Imagine une interface simple et organisée 👇
+
+---
+
+## 📌 Menu latéral (à gauche)
+
+Un menu permet d’accéder rapidement aux sections :
+
+* 📚 Cours
+* 📄 Contenus
+* 📝 Quiz
+* 👥 Utilisateurs
+* 📊 Statistiques
+
+👉 Chaque clic affiche une zone de gestion différente.
+
+---
+
+## 📌 Zone principale (au centre)
+
+C’est là où l’admin travaille réellement :
+
+### Exemple : section “Cours”
+
+* liste des cours
+* bouton ➕ “Ajouter un cours”
+* options :
+
+  * modifier
+  * supprimer
+  * voir détails
+
+---
+
+### Exemple : section “Quiz”
+
+* liste des quiz
+* bouton ➕ “Créer un quiz”
+* accès aux questions
+
+---
+
+### Exemple : section “Utilisateurs”
+
+* liste des comptes
+* actions :
+
+  * modifier
+  * supprimer
+  * changer rôle
+
+---
+
+## 📌 Zone supérieure
+
+* Nom de l’admin
+* Bouton déconnexion
+* éventuellement notifications
+
+---
+
+# 🧩 4. Fonctionnement typique
+
+👉 Exemple concret :
+
+1. L’admin crée un cours
+2. Il ajoute un fichier PDF
+3. Il crée un quiz lié
+4. Les étudiants accèdent au contenu
+5. Il suit leurs résultats
+
+---
+
+# 🎯 5. Objectif de cette interface
+
+* Simplifier la gestion
+* Centraliser toutes les actions
+* Donner une vue claire des activités
+
+---
+
+# 🧾 Conclusion
+
+👉 L’admin peut :
+
+* créer du contenu
+* évaluer avec des quiz
+* gérer les utilisateurs
+* suivre les performances
+
+👉 Son interface est organisée autour de :
+
+* un menu de navigation
+* une zone de gestion
+* des actions rapides
+

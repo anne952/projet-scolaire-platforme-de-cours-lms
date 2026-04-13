@@ -1,0 +1,20 @@
+| Catégorie       | Fonctionnalité          | Description                      | Priorité   | Difficulté   |
+| --------------- | ----------------------- | -------------------------------- | ---------- | ------------ |
+| 👤 Utilisateurs | Inscription / Connexion | Création de compte, login/logout | 🔴 Haute   | 🟢 Facile    |
+| 👤 Utilisateurs | Gestion des rôles       | Admin / Étudiant                 | 🔴 Haute   | 🟡 Moyenne   |
+| 📚 Cours        | Création de cours       | Ajouter titre, description       | 🔴 Haute   | 🟢 Facile    |
+| 📚 Cours        | Upload de fichiers      | PDF, Word, vidéos                | 🔴 Haute   | 🟡 Moyenne   |
+| 📚 Cours        | Affichage des cours     | Voir liste + contenu             | 🔴 Haute   | 🟢 Facile    |
+| 📚 Cours        | Lecture PDF             | Afficher avec JS (PDF.js)        | 🟡 Moyenne | 🟡 Moyenne   |
+| 📝 Quiz         | Création de quiz        | Ajouter quiz lié à un cours      | 🔴 Haute   | 🟡 Moyenne   |
+| 📝 Quiz         | Questions / réponses    | QCM, vrai/faux, etc.             | 🔴 Haute   | 🟡 Moyenne   |
+| 📝 Quiz         | Correction automatique  | Calcul du score                  | 🔴 Haute   | 🟡 Moyenne   |
+| 📝 Quiz         | Résultats utilisateur   | Afficher score                   | 🔴 Haute   | 🟢 Facile    |
+| 📊 Progression  | Marquer cours terminé   | Bouton manuel                    | 🔴 Haute   | 🟢 Facile    |
+| 📊 Progression  | Progression globale     | % par cours                      | 🔴 Haute   | 🟡 Moyenne   |
+| 📊 Progression  | Progression par pages   | Suivi PDF (optionnel)            | 🟢 Basse   | 🔴 Difficile |
+| 📊 Progression  | Validation par quiz     | 100% si quiz réussi              | 🔴 Haute   | 🟡 Moyenne   |
+| 📈 Statistiques | Historique des scores   | Scores des quiz                  | 🟡 Moyenne | 🟡 Moyenne   |
+| 📈 Statistiques | Tableau de bord         | Progression globale              | 🟢 Basse   | 🔴 Difficile |
+| 🔔 UX           | Notifications           | Exemple : quiz réussi            | 🟢 Basse   | 🟡 Moyenne   |
+| 🔍 UX           | Recherche de cours      | Filtrer / rechercher             | 🟡 Moyenne | 🟡 Moyenne   |

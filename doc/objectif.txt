@@ -1,0 +1,4 @@
+Plateforme de cours (LMS) : Groupe R 
+• Objectif : Publier des cours et des quiz.  
+• Compétences requises : Upload de fichiers, modèles relationnels.  
+• Extension : Suivi de progression des utilisateurs. 

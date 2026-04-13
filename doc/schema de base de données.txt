@@ -1,0 +1,177 @@
+Parfait 👍 on va construire un **schéma de base de données clair, simple et évolutif** pour ton LMS.
+
+---
+
+# 🗂️ 1. Vue globale
+
+Ton système va tourner autour de 5 éléments principaux :
+
+* 👤 Utilisateurs
+* 📚 Cours
+* 📄 Contenus (PDF, Word…)
+* 📝 Quiz
+* 📊 Progression
+
+---
+
+# 🧱 2. Schéma des tables
+
+## 👤 Table : `users`
+
+| Champ    | Type     | Description             |
+| -------- | -------- | ----------------------- |
+| id       | INT (PK) | Identifiant utilisateur |
+| name     | VARCHAR  | Nom                     |
+| email    | VARCHAR  | Email                   |
+| password | VARCHAR  | Mot de passe            |
+| role     | ENUM     | admin / student         |
+
+---
+
+## 📚 Table : `courses`
+
+| Champ       | Type              | Description       |
+| ----------- | ----------------- | ----------------- |
+| id          | INT (PK)          | Identifiant cours |
+| title       | VARCHAR           | Titre             |
+| description | TEXT              | Description       |
+| created_by  | INT (FK users.id) | Créateur          |
+
+---
+
+## 📄 Table : `lessons` (ou contents)
+
+👉 Contient les fichiers (PDF, Word…)
+
+| Champ     | Type     | Description        |
+| --------- | -------- | ------------------ |
+| id        | INT (PK) | Identifiant        |
+| course_id | INT (FK) | Lien vers cours    |
+| title     | VARCHAR  | Nom du fichier     |
+| file_path | VARCHAR  | Chemin du fichier  |
+| type      | ENUM     | pdf / docx / video |
+
+---
+
+## 📝 Table : `quizzes`
+
+| Champ     | Type     | Description     |
+| --------- | -------- | --------------- |
+| id        | INT (PK) | Identifiant     |
+| course_id | INT (FK) | Lien vers cours |
+| title     | VARCHAR  | Nom du quiz     |
+
+---
+
+## ❓ Table : `questions`
+
+| Champ         | Type     | Description |
+| ------------- | -------- | ----------- |
+| id            | INT (PK) | Identifiant |
+| quiz_id       | INT (FK) | Lien quiz   |
+| question_text | TEXT     | Question    |
+
+---
+
+## 🔘 Table : `answers`
+
+| Champ       | Type     | Description   |
+| ----------- | -------- | ------------- |
+| id          | INT (PK) | Identifiant   |
+| question_id | INT (FK) | Lien question |
+| answer_text | TEXT     | Réponse       |
+| is_correct  | BOOLEAN  | Bonne réponse |
+
+---
+
+## 📊 Table : `user_progress`
+
+👉 Très importante 🔥
+
+| Champ     | Type     | Description    |
+| --------- | -------- | -------------- |
+| id        | INT (PK) | Identifiant    |
+| user_id   | INT (FK) | Utilisateur    |
+| course_id | INT (FK) | Cours          |
+| progress  | INT      | % (0 à 100)    |
+| completed | BOOLEAN  | Terminé ou non |
+
+---
+
+## 📈 Table : `quiz_results`
+
+| Champ   | Type     | Description   |
+| ------- | -------- | ------------- |
+| id      | INT (PK) | Identifiant   |
+| user_id | INT (FK) | Utilisateur   |
+| quiz_id | INT (FK) | Quiz          |
+| score   | INT      | Score (%)     |
+| passed  | BOOLEAN  | Réussi ou non |
+
+---
+
+# 🔗 3. Relations (important)
+
+👉 Résumé simple :
+
+* 1 user → plusieurs cours (créés)
+* 1 course → plusieurs lessons
+* 1 course → plusieurs quiz
+* 1 quiz → plusieurs questions
+* 1 question → plusieurs réponses
+* 1 user → progression par course
+* 1 user → résultats de quiz
+
+---
+
+# 🧠 4. Logique de fonctionnement
+
+### Exemple :
+
+1. User ouvre un cours
+
+2. → entrée dans `user_progress`
+
+3. User passe un quiz
+
+4. → résultat stocké dans `quiz_results`
+
+5. Si score ≥ 50% :
+
+```id="logic1"
+progress = 100
+completed = true
+```
+
+---
+
+# 🚀 5. Version simplifiée (si tu veux aller vite)
+
+Tu peux commencer avec seulement :
+
+* users
+* courses
+* lessons
+* quizzes
+* questions
+* answers
+
+👉 Puis ajouter :
+
+* progress
+* résultats
+
+---
+
+# 🧾 Conclusion
+
+✔️ Structure modulaire
+✔️ Facile à étendre
+✔️ Conforme aux vrais LMS
+
+---
+
+👉 Si tu veux, je peux maintenant :
+
+* te faire un **diagramme visuel (MER/UML)**
+* ou t’écrire directement le **code SQL (CREATE TABLE)** prêt à utiliser 👍

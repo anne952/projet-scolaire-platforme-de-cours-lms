@@ -1,0 +1,47 @@
+le two : utiliser une Library d'icon pour les icon
+
+
+
+## 1. Structure Globale (Layout)
+L'interface est divisée en deux colonnes principales :
+* **Sidebar (Gauche) :** Un menu vertical étroit sur fond bleu nuit/anthracite.
+* **Zone de Contenu (Droite) :** Un large espace de travail sur fond gris très clair pour faire ressortir les cartes et les informations.
+
+---
+
+## 2. Menu Latéral (Sidebar)
+Chaque section du menu est accompagnée d'une icône minimaliste :
+* **Tableau de bord :** Icône "Maison" ou "Grille".
+* **Mes cours suivis :** Icône "Livre ouvert".
+* **Cours terminés :** Icône "Cochée" (Checkbox).
+* **Tous les cours :** Icône "Liste".
+
+---
+
+## 3. Détails des Vues (Main Content)
+
+### A. Tableau de Bord (Dashboard)
+C'est la vue d'accueil. Elle se compose de :
+* **Header de bienvenue :** * La date du jour en petit texte gris.
+    * Un titre imposant : **"Salut, [Nom]"**.
+    * Une phrase d'accroche motivante (ex: "Prêt pour vos nouvelles découvertes ?").
+    * **Illustration :** Une icône 3D colorée représentant une pile de livres à droite du message.
+* **Cartes de statistiques (3 colonnes) :**
+    1.  **Total Plateforme :** Icône bleue + Nombre total de cours.
+    2.  **Cours Terminés :** Icône verte + Nombre de certificats obtenus.
+    3.  **Cours en Cours :** Icône orange + Nombre de cours actifs.
+
+### B. Mes Cours Suivis (Progression < 100%)
+* Présenté sous forme de **grille de cartes**.
+* Chaque carte contient une image miniature du cours, le titre, et surtout une **barre de progression visuelle** indiquant le pourcentage d'avancement.
+
+### C. Cours Terminés (Progression = 100%)
+* Présenté sous forme de **liste épurée** ou de cartes avec un badge "Terminé".
+* L'accent est mis sur la réussite avec des icônes de validation (check vert).
+
+### D. Catalogue de Cours (Tous les cours)
+Une galerie de cartes d'achat/inscription comprenant :
+* **Image :** Un visuel représentatif du sujet (Tech, Business, Art).
+* **Infos :** Le titre du cours en gras et une courte description de deux lignes.
+* **Action :** Un bouton **"Suivre le cours"** bien visible (souvent bleu ou contrasté) en bas de chaque carte.
+

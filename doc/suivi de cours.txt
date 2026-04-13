@@ -1,0 +1,175 @@
+suivi de cours : utiliser une Library d'icon pour les icon
+
+
+
+# 📚 Suivi de cours côté utilisateur
+
+Lorsqu’un utilisateur accède à un cours, la plateforme met en place un système de **suivi progressif** basé sur ses actions.
+
+---
+
+# 🔄 1. Déroulement du suivi
+
+## 📌 Accès au cours
+
+* L’utilisateur ouvre un cours
+* Le système crée (ou met à jour) une entrée dans `user_progress`
+* La progression commence à **0%**
+
+---
+
+## 📄 Navigation dans le contenu
+
+Le cours est découpé en **plusieurs parties (leçons ou pages)** :
+
+👉 Exemple :
+
+* Page 1 : Introduction
+* Page 2 : Chapitre 1
+* Page 3 : Chapitre 2
+
+---
+
+## ▶️ Action “Suivant”
+
+Quand l’utilisateur :
+
+* lit une page
+* clique sur **“Suivant”**
+
+👉 le système considère que la page est complétée
+
+---
+
+# 📊 2. Calcul de la progression
+
+La progression est calculée automatiquement :
+
+```id="prog1"
+progression = (pages vues / total pages) × 100
+```
+
+### Exemple :
+
+* 5 pages au total
+* utilisateur a vu 2 pages
+
+👉 progression = **40%**
+
+---
+
+## 🔁 Mise à jour automatique
+
+À chaque clic sur “Suivant” :
+
+* la page est enregistrée comme vue
+* le pourcentage est recalculé
+* la base de données est mise à jour
+
+---
+
+# 🧠 3. Cas particuliers
+
+## ⏭️ L’utilisateur saute des pages
+
+👉 Tu peux :
+
+* soit autoriser → progression quand même
+* soit bloquer → accès page suivante uniquement si précédente vue
+
+✔️ Recommandé : **forcer l’ordre**
+
+---
+
+## 🔄 L’utilisateur revient en arrière
+
+* aucune perte de progression
+* il peut relire librement
+
+---
+
+## ❌ L’utilisateur quitte le cours
+
+* progression sauvegardée
+* reprise au dernier point
+
+---
+
+# 📝 4. Intégration du quiz
+
+À la fin du cours :
+
+* un bouton **“Passer le quiz”** apparaît
+
+---
+
+## 🎯 Logique finale
+
+👉 Deux options :
+
+### Option 1 (simple)
+
+```id="prog2"
+progression = pages uniquement
+```
+
+### Option 2 (recommandée)
+
+```id="prog3"
+pages = 70%
+quiz = 30%
+```
+
+👉 Exemple :
+
+* cours terminé → 70%
+* quiz réussi → 100%
+
+---
+
+# 💾 5. Stockage des données
+
+Dans `user_progress` :
+
+* user_id
+* course_id
+* progress (%)
+* last_page
+* completed
+
+---
+
+# 🎮 6. Expérience utilisateur
+
+L’utilisateur voit :
+
+* 📊 barre de progression (ex: 60%)
+* 📍 position actuelle (Page 3/5)
+* ▶️ bouton “Suivant”
+* ◀️ bouton “Précédent”
+
+---
+
+# 🚀 7. Résumé du fonctionnement
+
+1. L’utilisateur ouvre le cours
+2. Il lit une page
+3. Il clique sur “Suivant”
+4. La progression augmente
+5. À la fin → quiz
+6. Si réussi → cours complété
+
+---
+
+# 🧾 Conclusion
+
+👉 Le suivi repose sur :
+
+* la navigation (pages)
+* les actions utilisateur (suivant)
+* éventuellement le quiz
+
+👉 C’est :
+✔️ simple à implémenter
+✔️ efficace
+✔️ réaliste

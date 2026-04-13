@@ -1,0 +1,13 @@
+<?php
+
+$_SERVER['APP_PUBLIC_PATH'] ?? $_SERVER['APP_PUBLIC_PATH'] = __DIR__;
+
+if ($trustedHosts = $_SERVER['TRUSTED_HOSTS'] ?? $_ENV['TRUSTED_HOSTS'] ?? '') {
+    Request::setTrustedHosts(array_filter(array_map('trim', explode(',', $trustedHosts))));
+}
+
+if ($trustedProxies = $_SERVER['TRUSTED_PROXIES'] ?? $_ENV['TRUSTED_PROXIES'] ?? '') {
+    Request::setTrustedProxies(array_filter(array_map('trim', explode(',', $trustedProxies))), Request::HEADER_X_FORWARDED_ALL);
+}
+
+require_once __DIR__.'/../vendor/autoload.php';
